@@ -20,6 +20,10 @@ class AchievementController extends Controller
     {
         $achievements = $this->achievementService->userAchievements(userId: $userId);
 
+        if (!$achievements) {
+            return $this->notFound();
+        }
+
         return $this->success(body:['achievements' => $achievements]);
     }
 

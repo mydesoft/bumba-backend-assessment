@@ -5,6 +5,7 @@ use App\Modules\Achievement\Models\Achievement;
 use App\Modules\Achievement\Repositories\AchievementRepository;
 use App\Modules\Badge\Services\BadgeService;
 use App\Modules\User\Services\UserService;
+use UnexpectedValueException;
 
 class AchievementService { 
 
@@ -28,9 +29,13 @@ class AchievementService {
         return $achievementRequirements;
     }
 
-    public function userAchievements(string $userId): array
+    public function userAchievements(string $userId): ?array
     {
         $user = $this->userService->findById(userId:$userId);
+
+        if (!$user) {
+           return null;
+        }
 
         $achievemntHistory = $user->achievementHistory->pluck('achievement_id')->toArray();
         $unlockedAchievements = $this->achievementRepository->pluckAchievementColumnsByGroup( data:$achievemntHistory, column:'name');

@@ -7,7 +7,7 @@ class UserRepository {
 
     public function findById(string $id): ?User
     {
-        $user = User::where('id', $id)->firstOrFail();
+        $user = User::where('id', $id)->first();
 
         return $user;
     }

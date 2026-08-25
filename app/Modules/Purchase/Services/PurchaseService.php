@@ -19,7 +19,7 @@ class PurchaseService
     }
     public function purchaseOrder(array $data): Purchase
     {
-        // try {
+        try {
             $data = [...$data, 'reference' => generateReference(Purchase::class), 'amount' => convertToBaseUnit($data['amount'])];
             $purchase = $this->purchaseRepository->create($data);
     
@@ -28,10 +28,10 @@ class PurchaseService
         
             return $purchase->load('user');
 
-        // } catch (\Throwable $th) {
-        //     Log::info('Unable to create purchase');
-        //     throw new UnexpectedValueException('Unable to create purchase');
-        // }
+        } catch (\Throwable $th) {
+            Log::info('Unable to create purchase');
+            throw new \UnexpectedValueException('Unable to create purchase');
+        }
         
     }
 
