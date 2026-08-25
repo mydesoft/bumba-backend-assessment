@@ -5,11 +5,14 @@ namespace App\Modules\Purchase\Jobs;
 use App\Modules\Achievement\Events\AchievementUnlockedEvent;
 use App\Modules\Achievement\Services\AchievementHistoryService;
 use App\Modules\Achievement\Services\AchievementService;
+use App\Modules\Badge\Jobs\BadgeUnlockJob;
 use App\Modules\User\Models\User;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
-class UserPurchaseJob
+class UserPurchaseJob implements ShouldQueue
 {
     use Queueable;
 
@@ -33,13 +36,22 @@ class UserPurchaseJob
 
         //check if user has unlock new  achievement
         if (in_array($purchases, $achievementRequirements->toArray())) {
+            try {
+                DB::beginTransaction();
+                $achievement = $achievementService->findAchievementByColumn(value: $purchases);
 
-            $achievement = $achievementService->findAchievementByColumn(value:$purchases);
+                //create achievement history
+                $achievementHistoryService->createHistory(achievement: $achievement, user: $this->user);
 
-            //create achievement history
-            $achievementHistoryService->createHistory(achievement:$achievement, user:$this->user);
+                AchievementUnlockedEvent::dispatch($achievement, $this->user);
 
-            AchievementUnlockedEvent::dispatch($achievement, $this->user);
+                BadgeUnlockJob::dispatch($this->user->refresh())->afterCommit();
+
+                DB::commit();
+            } catch (\Throwable $th) {
+                DB::rollBack();
+                Log::error($th);
+            }
         }
     }
 }

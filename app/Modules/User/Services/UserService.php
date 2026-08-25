@@ -15,4 +15,10 @@ class UserService {
     {
         return $this->userRepository->findById(id:$userId);
     }
+
+    public function update(string $userId, array $data): ?User
+    {
+        $user = $this->findById(userId:$userId);
+        return $this->userRepository->update(user:$user, data:$data);
+    }
 }

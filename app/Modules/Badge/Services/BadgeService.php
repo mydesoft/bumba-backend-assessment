@@ -1,6 +1,7 @@
 <?php
 namespace App\Modules\Badge\Services;
 
+use App\Modules\Badge\Models\Badge;
 use App\Modules\Badge\Repositories\BadgeRepository;
 
 class BadgeService {
@@ -10,10 +11,20 @@ class BadgeService {
         
     }
 
+    public function badges(): mixed
+    {
+        return $this->badgeRepository->all();
+    }
+
+    public function findBadgeByColumn(int $value): Badge
+    {
+        return $this->badgeRepository->findBadgeByColumn(column:'value', value:$value);
+    }
+
     public function pluckBadgeColumns(string $column): mixed
     {
-        $achievementRequirements = $this->badgeRepository->pluckBadgeColumns(column:$column);
-        return $achievementRequirements;
+        $badges = $this->badgeRepository->pluckBadgeColumns(column:$column);
+        return $badges;
     }
 
     public function pluckBadgeColumnsByGroup(array $data, string $column) : mixed
