@@ -1,6 +1,6 @@
 <?php
 
-namespace App\modules\Achievement\Providers;
+namespace App\Modules\Achievement\Providers;
 
 use Illuminate\Support\ServiceProvider;
 

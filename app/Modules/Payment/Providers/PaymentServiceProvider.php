@@ -1,6 +1,6 @@
 <?php
 
-namespace App\modules\Payment\Providers;
+namespace App\Modules\Payment\Providers;
 
 use Illuminate\Support\ServiceProvider;
 

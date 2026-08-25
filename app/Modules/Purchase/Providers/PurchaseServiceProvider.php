@@ -1,6 +1,6 @@
 <?php
 
-namespace App\modules\Purchase\Providers;
+namespace App\Modules\Purchase\Providers;
 
 use Illuminate\Support\ServiceProvider;
 

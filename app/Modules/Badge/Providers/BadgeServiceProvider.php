@@ -1,6 +1,6 @@
 <?php
 
-namespace App\modules\Badge\Providers;
+namespace App\Modules\Badge\Providers;
 
 use Illuminate\Support\ServiceProvider;
 

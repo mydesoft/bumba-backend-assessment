@@ -1,6 +1,6 @@
 <?php
 
-namespace App\modules\Webhook\Providers;
+namespace App\Modules\Webhook\Providers;
 
 use Illuminate\Support\ServiceProvider;
 

@@ -1,12 +1,12 @@
 <?php
 
-use App\modules\Achievement\Providers\AchievementServiceProvider;
-use App\modules\Badge\Providers\BadgeServiceProvider;
+use App\Modules\Achievement\Providers\AchievementServiceProvider;
+use App\Modules\Badge\Providers\BadgeServiceProvider;
 use App\Modules\Cashback\Providers\CashbackServiceProvider;
-use App\modules\Payment\Providers\PaymentServiceProvider;
-use App\modules\Purchase\Providers\PurchaseServiceProvider;
-use App\modules\User\Providers\UserServiceProvider;
-use App\modules\Webhook\Providers\WebhookServiceProvider;
+use App\Modules\Payment\Providers\PaymentServiceProvider;
+use App\Modules\Purchase\Providers\PurchaseServiceProvider;
+use App\Modules\User\Providers\UserServiceProvider;
+use App\Modules\Webhook\Providers\WebhookServiceProvider;
 use App\Providers\AppServiceProvider;
 
 return [
