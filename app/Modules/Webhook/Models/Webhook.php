@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models;
+namespace App\Modules\Webhook\Models;
 
 use App\Traits\UuidTrait;
 use Illuminate\Database\Eloquent\Attributes\Fillable;

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models;
+namespace App\Modules\Achievement\Models;
 
 use App\Traits\UuidTrait;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -11,4 +11,5 @@ use Illuminate\Database\Eloquent\Model;
 class AchievementHistory extends Model
 {
     use UuidTrait;
+
 }

@@ -1,0 +1,7 @@
+<?php
+namespace App\Modules\Badge\Enums;
+
+enum BadgeStatusEnum: string{
+    case ACTIVE = 'active';
+    case INACTIVE = 'inactive';
+}
