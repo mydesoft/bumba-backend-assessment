@@ -24,7 +24,7 @@ class DatabaseSeeder extends Seeder
         DB::transaction(function () {
             User::query()->create($this->user());
             Achievement::query()->upsert($this->achievements(), 'name');
-            Badge::query()->create($this->badges());
+            Badge::query()->upsert($this->badges(), 'name');
         });
     }
 
@@ -41,15 +41,40 @@ class DatabaseSeeder extends Seeder
 
     private function badges(): array
     {
-        return
+        return[
             [
                 'id' => Str::uuid(),
-                'name' => 'Advanced',
-                'slug' => 'advanced',
-                'value' => 8,
+                'name' => 'Starter Badge',
+                'slug' => 'starter',
+                'value' => 1,
                 'step' => 1,
                 'status' => BadgeStatusEnum::ACTIVE->value,
-            ];
+            ],
+            [
+                'id' => Str::uuid(),
+                'name' => 'Intermediate Badge',
+                'slug' => 'intermediate',
+                'value' => 5,
+                'step' => 2,
+                'status' => BadgeStatusEnum::ACTIVE->value,
+            ],
+            [
+                'id' => Str::uuid(),
+                'name' => 'Advanced Badge',
+                'slug' => 'advanced',
+                'value' => 8,
+                'step' => 3,
+                'status' => BadgeStatusEnum::ACTIVE->value,
+            ],
+            [
+                'id' => Str::uuid(),
+                'name' => 'Ultimate Badge',
+                'slug' => 'ultimate',
+                'value' => 11,
+                'step' => 4,
+                'status' => BadgeStatusEnum::ACTIVE->value,
+            ],
+        ];
     }
 
     private function achievements(): array
@@ -57,7 +82,7 @@ class DatabaseSeeder extends Seeder
         return [
             [
                 'id' => Str::uuid(),
-                'name' => 'First Purchase',
+                'name' => 'First Purchase Achievement',
                 'slug' => 'first-purchase',
                 'step' => 1,
                 'requirement' => 1,
@@ -65,7 +90,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => Str::uuid(),
-                'name' => '5 Purchases',
+                'name' => '5 Purchases Achievement',
                 'slug' => '5-purchases',
                 'step' => 2,
                 'requirement' => 5,
@@ -73,7 +98,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => Str::uuid(),
-                'name' => '9 Purchases',
+                'name' => '9 Purchases Achievement',
                 'slug' => '9-purchases',
                 'step' => 3,
                 'requirement' => 9,
@@ -81,18 +106,58 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => Str::uuid(),
-                'name' => '14 Purchases',
-                'slug' => '14-purchases',
+                'name' => '13 Purchases Achievement',
+                'slug' => '13-purchases',
                 'step' => 4,
-                'requirement' => 14,
+                'requirement' => 13,
                 'status' => AchievementStatusEnum::ACTIVE->value,
             ],
             [
                 'id' => Str::uuid(),
-                'name' => '19 Purchases',
-                'slug' => '19-purchases',
+                'name' => '17 Purchases Achievement',
+                'slug' => '17-purchases',
                 'step' => 5,
-                'requirement' => 19,
+                'requirement' => 17,
+                'status' => AchievementStatusEnum::ACTIVE->value,
+            ],
+            [
+                'id' => Str::uuid(),
+                'name' => ' 21 Purchases Achievement',
+                'slug' => '21-purchases',
+                'step' => 6,
+                'requirement' => 21,
+                'status' => AchievementStatusEnum::ACTIVE->value,
+            ],
+            [
+                'id' => Str::uuid(),
+                'name' => '25 Purchases Achievement',
+                'slug' => '25-purchases',
+                'step' => 7,
+                'requirement' => 25,
+                'status' => AchievementStatusEnum::ACTIVE->value,
+            ],
+            [
+                'id' => Str::uuid(),
+                'name' => '29 Purchases Achievement',
+                'slug' => '29-purchases',
+                'step' => 8,
+                'requirement' => 29,
+                'status' => AchievementStatusEnum::ACTIVE->value,
+            ],
+            [
+                'id' => Str::uuid(),
+                'name' => '33 Purchases Achievement',
+                'slug' => '33-purchases',
+                'step' => 9,
+                'requirement' => 33,
+                'status' => AchievementStatusEnum::ACTIVE->value,
+            ],
+            [
+                'id' => Str::uuid(),
+                'name' => '37 Purchases',
+                'slug' => '37-purchases',
+                'step' => 10,
+                'requirement' => 37,
                 'status' => AchievementStatusEnum::ACTIVE->value,
             ],
         ];
