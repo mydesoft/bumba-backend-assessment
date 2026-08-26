@@ -12,6 +12,14 @@ class UserRepository {
         return $user;
     }
 
+    public function findByIdAndLockForUpdate(string $id): ?User
+    {
+        return User::query()
+            ->where('id', $id)
+            ->lockForUpdate()
+            ->first();
+    }
+
     public function update(User $user, array $data): User
     {
         $user->update($data);

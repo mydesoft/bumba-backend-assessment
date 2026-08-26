@@ -16,6 +16,7 @@ return new class extends Migration
             $table->foreignUuid('badge_id')->nullable()->constrained('badges');
             $table->string('name');
             $table->string('account_number')->unique();
+            $table->string('bank_code');
             $table->string('email')->unique();
             $table->timestamps();
         });

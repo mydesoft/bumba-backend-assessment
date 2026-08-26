@@ -7,7 +7,6 @@ use App\Modules\Purchase\Repositories\PurchaseRepository;
 use App\Modules\User\Services\UserService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use Nette\UnexpectedValueException;
 
 class PurchaseService
 {
@@ -23,9 +22,9 @@ class PurchaseService
         try {
             DB::beginTransaction();
             $data = [...$data, 'reference' => generateReference(Purchase::class), 'amount' => convertToBaseUnit($data['amount'])];
+            $user = $this->userService->findByIdAndLockForUpdate(userId:$data['user_id']);
             $purchase = $this->purchaseRepository->create($data);
     
-            $user = $this->userService->findById(userId:$data['user_id']);
             UserPurchaseJob::dispatch($user)->afterCommit();
 
             DB::commit();

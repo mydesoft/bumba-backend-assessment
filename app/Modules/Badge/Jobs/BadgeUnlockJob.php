@@ -5,6 +5,8 @@ namespace App\Modules\Badge\Jobs;
 use App\Modules\Badge\Events\BadgeUnlockedEvent;
 use App\Modules\Badge\Services\BadgeHistoryService;
 use App\Modules\Badge\Services\BadgeService;
+use App\Modules\Cashback\Jobs\CashbackPaymentJob;
+use App\Modules\Cashback\Models\Cashback;
 use App\Modules\User\Models\User;
 use App\Modules\User\Services\UserService;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -43,6 +45,9 @@ class BadgeUnlockJob implements ShouldQueue
             $userService->update(userId: $this->user->id, data:['badge_id' => $badge->id]);
 
             BadgeUnlockedEvent::dispatch($badge, $this->user);
+
+            // Pay User cashback
+            CashbackPaymentJob::dispatch($this->user);
         }
     }
 }

@@ -36,7 +36,8 @@ class DatabaseSeeder extends Seeder
                 'id' => Str::uuid(),
                 'name' => 'John Doe',
                 'email' => 'jondoe@gmail.com',
-                'account_number' => random_int(1_000_000_000, 9_999_999_999),
+                'account_number' => 8132303140,
+                'bank_code' => 305,
             ];
     }
 

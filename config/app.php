@@ -54,6 +54,9 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    'amount' => env('CASHBACK_AMOUNT', 300),
+
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

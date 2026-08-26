@@ -16,6 +16,11 @@ class UserService {
         return $this->userRepository->findById(id:$userId);
     }
 
+    public function findByIdAndLockForUpdate(string $userId): ?User
+    {
+        return $this->userRepository->findByIdAndLockForUpdate(id:$userId);
+    }
+
     public function update(string $userId, array $data): ?User
     {
         $user = $this->findById(userId:$userId);
