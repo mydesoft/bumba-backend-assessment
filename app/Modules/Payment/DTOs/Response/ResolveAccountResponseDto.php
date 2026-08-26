@@ -17,11 +17,11 @@ class ResolveAccountResponseDto {
     public static function fromJson(array $data): self
     {
         return new self(
-            status : $data['verification']['status'],
-            accountNumber : $data['verification']['accountNumber'],
-            accountName : $data['verification']['accountName'],
-            bankName : $data['verification']['bankName'],
-            bankCode : $data['verification']['bankCode'],
+            status : $data['data']['verification']['status'],
+            accountNumber : $data['data']['verification']['accountNumber'],
+            accountName : $data['data']['verification']['accountName'],
+            bankName : $data['data']['verification']['bankName'],
+            bankCode : $data['data']['verification']['bankCode'],
         );
     }
 }

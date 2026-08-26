@@ -33,7 +33,7 @@ class PurchaseService
 
         } catch (\Throwable $th) {
             DB::rollBack();
-            Log::info('Unable to create purchase');
+            Log::info($th);
             throw new \UnexpectedValueException('Unable to create purchase');
         }
         

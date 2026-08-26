@@ -17,11 +17,11 @@ class BankTransferResponseDto {
     public static function fromJson(array $data): self
     {
         return new self(
-            status : $data['transfer']['status'],
-            amount : $data['transfer']['amount'],
-            transactionStatus : $data['transfer']['transactionStatus'],
-            reference : $data['transfer']['reference'],
-            createdAt : $data['transfer']['createdAt'],
+            status : $data['data']['transfer']['status'],
+            amount : $data['data']['transfer']['amount'],
+            transactionStatus : $data['data']['transfer']['transactionStatus'],
+            reference : $data['data']['transfer']['reference'],
+            createdAt : $data['data']['transfer']['createdAt'],
         );
     }
 }

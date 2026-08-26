@@ -15,6 +15,7 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->foreignUuid('user_id')->constrained('users');
             $table->bigInteger('amount')->default(0);
+            $table->string('reference')->unique();
             $table->string('status')->nullable();
             $table->timestamps();
 

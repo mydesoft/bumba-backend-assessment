@@ -39,7 +39,7 @@ class CashbackPaymentJob implements ShouldQueue
             'Badge unlock cashback',
             $userCashback->reference
         );
-        
+
         $paymentService->makePayment(data:(array)$paymentRequest);
 
         //In live environment scenario Transaction  status will be updated via webhook as extra verification leg.

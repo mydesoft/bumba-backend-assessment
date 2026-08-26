@@ -14,7 +14,7 @@ class ZojapayServiceProvider extends ServiceProvider
     {
         $secretKey = config('services.zojapay.secret');
 
-        $this->app->bind(ZojapayClient::class, function () use($secretKey) {
+        $this->app->singleton(ZojapayClient::class, function () use($secretKey) {
             $client = new ZojapayClient();
 
             $client->baseUrl(config('services.zojapay.url'))
@@ -24,6 +24,8 @@ class ZojapayServiceProvider extends ServiceProvider
                     'Authorization' => "Bearer $secretKey",
                     'entityKey' =>  config('services.zojapay.key'),
                 ]);
+
+                return $client;
         });
     }
 
